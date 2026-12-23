@@ -13,7 +13,7 @@ Health practitioners with a Welldium practitioner account. You sign in with that
 - **Create and edit the plan** on Welldium once you approve it.
 - **Share the plan** with your client by email or SMS, only when you say so.
 
-The `build-plan` skill guides the assistant through these steps. It asks you to confirm every change and never contacts a client without your explicit go-ahead. It does not diagnose or make treatment claims: you make every clinical decision.
+The `build-plan` skill guides the assistant through these steps. It asks you to confirm every change and never contacts a client without your explicit go-ahead. It does not ask for or interpret health records, diagnose, or make treatment claims: you make every clinical decision.
 
 ## Try it
 
