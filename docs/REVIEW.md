@@ -16,6 +16,7 @@ Run every test case on test first (`node scripts/build-test.mjs`, then `claude -
 OpenAI: the account "should work immediately without MFA approval, email or SMS codes, magic links, or private-network access."
 
 - Email + password practitioner account on welldium.com: no SMS or passwordless sign-in, no MFA
+- Approve its practitioner credentials beforehand: new practitioner accounts are verified by the team
 - Sample data matching the test cases: a few products searchable in `DK`, at least 2 clients (one is `anna@example.com`, country `DK`), 2 plans (one shared, one draft), 1 order
 - Sharing must not reach a real person. `example.com` doesn't deliver mail, so case 5 is safe. Give other sample clients addresses and phone numbers we own
 
@@ -38,7 +39,7 @@ Record against prod with the reviewer account, following positive cases 2 → 3 
 
 ## Prod OAuth clients (Welldium.Auth)
 
-Register in the prod Auth DB once the OAuth provider is enabled there (`yarn oauth:register-client`, see Welldium.Auth `docs/oauth-client-registration.md`):
+Registered on prod on 2026-12-23. To recreate them (`yarn oauth:register-client`, see Welldium.Auth `docs/oauth-client-registration.md`):
 
 ```bash
 yarn oauth:register-client -- --client-id chatgpt --name "ChatGPT" \
