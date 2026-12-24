@@ -93,7 +93,7 @@ Being practitioner-only is fine for both: OpenAI allows signing in "to an existi
 
 ### Decisions for product
 
-1. **Positioning.** The listing now says "wellness goals", while the `build-plan` skill still invites "symptoms, a prescription or lab results" (`plugins/welldium/skills/build-plan/SKILL.md`). Options: keep clinical inputs in the skill (more useful, higher OpenAI risk), or limit it to goals and product needs (lower risk). The skill ships to both directories.
+1. **Positioning: decided 2026-12-23.** Welldium is a search and admin tool. The practitioner chooses the products and is responsible for the plan. From 1.0.3 the `build-plan` skill works from wellness goals, products and ingredients, and doesn't ask for or use symptoms, prescriptions or lab results. This applies to both directories.
 2. **Client disclosure (Anthropic requirement).** Clients who receive a plan must be told AI helped produce it. Where should that go: the plan page, the share email or SMS, or both? Is the wording "Prepared by your practitioner with AI assistance" acceptable? This needs an API or web change.
 3. **Plan notes and intake instructions** can hold health details typed by the practitioner. Do we treat them as health data in the privacy policy and the directories' data-handling answers?
 4. **Public documentation page**: who writes it, and at which URL?
