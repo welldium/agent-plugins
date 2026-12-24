@@ -1,7 +1,7 @@
 # Publishing the Welldium plugin
 
 Where the plugin is distributed, what each directory requires, what we already have, and how releases work.
-Status as of 2026-11-17.
+Status as of 2026-12-23.
 
 ## Where it goes
 
@@ -23,12 +23,14 @@ There is one plugin, `welldium` (production). A test copy for trying changes is 
 - [x] Remote HTTPS MCP server (test: `https://test.welldium.com/api/partner/mcp`)
 - [x] OAuth with pre-registered clients in test Auth DB: `chatgpt`, `claude-pilot`, `codex`. Both directories accept a pre-registered client, so Dynamic Client Registration is **not** required
 - [x] Sign-in that reviewers can use: Welldium Auth supports email + password
-- [ ] **Prod OAuth for the partner MCP** — blocker. On `welldium.com` the protected-resource metadata URL returns the website HTML and the MCP 401 has no `WWW-Authenticate` challenge, so clients cannot discover sign-in. Deploy the Auth OAuth provider and the API OAuth settings to prod
+- [x] **Prod OAuth for the partner MCP**: the MCP 401 challenge and the discovery URLs work on `welldium.com`. Settings live in the prod API config (`PartnerOAuth`) and the gateway routes in the Infrastructure repo
+- [ ] **End-to-end sign-in on prod** with a practitioner account: Claude Code, claude.ai, ChatGPT and Codex, each followed by a product search
 - [x] **Production plugin** `welldium` (permanent name) pointing at the prod MCP URL, in both marketplaces
-- [ ] **Register the OAuth clients in the prod Auth DB** (`yarn oauth:register-client` in Welldium.Auth): one per surface, see the Claude and OpenAI sections
-- [ ] **Reviewer test account** in prod: email + password, no SMS/MFA/magic link, populated with sample clients and plans
-- [x] **Tool annotations**: every tool has `readOnlyHint`/`destructiveHint`; titles added in welldium/WelldiumAPI#3763 (must be deployed)
-- [ ] Privacy policy covers what the plugin sends (client details, plan contents)
+- [x] **OAuth clients registered in the prod Auth DB**: `chatgpt`, `claude`, `codex` (commands in `docs/REVIEW.md`). Dynamic Client Registration is also on, for people who add the MCP URL by hand
+- [ ] **Reviewer test account** in prod: email + password, no SMS/MFA/magic link, practitioner credentials already verified, populated with sample clients and plans
+- [ ] **Tool annotations**: every tool has a title and `readOnlyHint` or `destructiveHint` (enough for Anthropic). OpenAI wants `readOnlyHint`, `destructiveHint` and `openWorldHint` set explicitly on every tool: add `Destructive = false` to the read-only tools in WelldiumAPI, and review `OpenWorld = false` on `share_plan`, which sends email and SMS
+- [ ] Privacy policy covers what the plugin sends (client details, plan contents) and that practitioners can connect AI assistants
+- [x] **Listing links readable without JavaScript**: `welldium.com/privacy-policy`, `/practitioner-terms-conditions` and `/faqs` return an empty app shell to scanners, so the listing uses `welldium.com/pages/...` and the help center
 - [ ] **Public documentation** for the connector, e.g. a help-center article on welldium.com: what it does, how to connect, what it can change. Anthropic requires it by the publish date and OpenAI's review reads it too
 - [ ] **Product decisions on health positioning**, see [Health and medical policy](#health-and-medical-policy). Owner: product
 
@@ -42,11 +44,11 @@ Docs: [Submit your plugin](https://claude.com/docs/plugins/submit), [pre-submiss
 - [x] **`LICENSE`** (MIT) in the repo root and each plugin folder
 - [x] **`README.md` in the plugin folder** (≥ 40 words), saying what the plugin sends where
 - [ ] Submitter on a paid claude.ai plan (Team/Enterprise: an Owner, or a member with the Directory permission); GitHub account connected on claude.ai with push access
-- [ ] Submit the plugin: **Plugin bundle**, repo `welldium/agent-plugins`, path `plugins/welldium`, tracked branch `main`
+- [ ] Submit the plugin (after the connector, from the same organization, then pair the two listings): **Plugin bundle**, repo `welldium/agent-plugins`, path `plugins/welldium`, tracked branch `main`
 - [ ] Set up the GitHub push webhook (needs repo admin)
 - [ ] Data handling answers: plugin handles **personal data** and health-related context (answers in `docs/REVIEW.md`)
 - [ ] **High-risk use (Medical)**: a qualified practitioner reviews every plan before it reaches a client (already enforced by the skill), **and the client must be told AI was used to produce the plan**. Needs a product change, see [Health and medical policy](#health-and-medical-policy)
-- [ ] Also submit the MCP server as a **connector** (**MCP connector** in the same portal) and pair it with the plugin. Needs: docs URL, privacy policy URL, support contact, icon
+- [ ] **Submit the connector first**: **MCP connector** in the same portal. Needs: docs URL, privacy policy URL, support contact, icon
 - [ ] Connector auth: enter the OAuth client id (Anthropic-held client). Callback is `https://claude.ai/api/mcp/auth_callback`. The prod client `claude` allows it, plus `localhost:8080` for Claude Code
 - [x] No screenshots needed: the server has no MCP App UI (the plan card was removed in the API)
 
@@ -63,7 +65,7 @@ Docs: [Upload and submit your plugin](https://developers.openai.com/plugins/depl
 - [ ] Verified developer identity in the OpenAI org; submitter is org owner or has **Apps Management Write**
 - [ ] **Domain verification**: serve the challenge token at `https://<mcp host>/.well-known/openai-apps-challenge`
 - [ ] Confirm the portal accepts a public client (`tokenEndpointAuthMethod: none`) for `chatgpt`; otherwise register a confidential client and enter its secret in the portal (never in the ZIP)
-- [ ] Confirm which callback Codex uses for directory installs; the `chatgpt` client only allows `https://chatgpt.com/connector_platform_oauth_redirect`
+- [x] Callback: OpenAI documents `https://chatgpt.com/connector_platform_oauth_redirect` for ChatGPT and Codex when the server returns `iss` (ours does). Still compare it with the redirect URI shown in the portal
 - [x] **Test cases** (5 positive, 3 negative) and **release notes** in `review/welldium.json`, built into the ZIP manifest (checked in CI)
 - [ ] **Demo video URL** in `review/welldium.json` (re-record: the existing `welldium-mcp-plan.mp4` predates the plan-card removal), and **reviewer credentials** in the portal. See `docs/REVIEW.md`
 - [x] **Listing avoids clinical inputs**: no symptoms, prescriptions or lab results in the listing text, release notes or test cases
@@ -91,7 +93,7 @@ Being practitioner-only is fine for both: OpenAI allows signing in "to an existi
 
 ### Decisions for product
 
-1. **Positioning.** The listing now says "wellness goals", while the `build-plan` skill still invites "symptoms, a prescription or lab results" (`plugins/welldium/skills/build-plan/SKILL.md`). Options: keep clinical inputs in the skill (more useful, higher OpenAI risk), or limit it to goals and product needs (lower risk). The skill ships to both directories.
+1. **Positioning: decided 2026-12-23.** Welldium is a search and admin tool. The practitioner chooses the products and is responsible for the plan. From 1.0.3 the `build-plan` skill works from wellness goals, products and ingredients, and doesn't ask for or use symptoms, prescriptions or lab results. This applies to both directories.
 2. **Client disclosure (Anthropic requirement).** Clients who receive a plan must be told AI helped produce it. Where should that go: the plan page, the share email or SMS, or both? Is the wording "Prepared by your practitioner with AI assistance" acceptable? This needs an API or web change.
 3. **Plan notes and intake instructions** can hold health details typed by the practitioner. Do we treat them as health data in the privacy policy and the directories' data-handling answers?
 4. **Public documentation page**: who writes it, and at which URL?

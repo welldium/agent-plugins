@@ -13,7 +13,13 @@ Health practitioners with a Welldium practitioner account. You sign in with that
 - **Create and edit the plan** on Welldium once you approve it.
 - **Share the plan** with your client by email or SMS, only when you say so.
 
-The `build-plan` skill guides the assistant through these steps. It asks you to confirm every change and never contacts a client without your explicit go-ahead. It does not diagnose or make treatment claims: you make every clinical decision.
+The `build-plan` skill guides the assistant through these steps. It asks you to confirm every change and never contacts a client without your explicit go-ahead. It does not ask for or interpret health records, diagnose, or make treatment claims: you make every clinical decision.
+
+## Try it
+
+- "Find a magnesium supplement for sleep that's available in Denmark."
+- "Build a plan for better sleep for my client in Denmark."
+- "Show my latest plan and check it's all in stock in Denmark."
 
 ## What it connects to and what it sends
 
@@ -32,6 +38,6 @@ Anything else you share in the conversation, such as notes or documents, stays i
 
 ## Privacy and support
 
-- Privacy policy: https://welldium.com/privacy-policy
-- Terms: https://welldium.com/practitioner-terms-conditions
-- Help: https://welldium.com/faqs, support@welldium.com
+- Privacy policy: https://welldium.com/pages/privacy-policy
+- Terms: https://welldium.com/pages/practitioner-terms-conditions
+- Help: https://help.welldium.com/en/articles/15532569-support-contact, info@welldium.com

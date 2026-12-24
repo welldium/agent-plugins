@@ -1,7 +1,7 @@
 {
   "name": "welldium",
   "displayName": "Welldium",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Search the Welldium catalog, build supplement plans and share them with your clients. Sign in with your Welldium practitioner account.",
   "author": {
     "name": "Welldium",
@@ -18,8 +18,8 @@
     "plans"
   ],
   "icon": "./assets/logo.png",
-  "supportUrl": "https://welldium.com/faqs",
-  "privacyPolicyUrl": "https://welldium.com/privacy-policy",
-  "termsOfServiceUrl": "https://welldium.com/practitioner-terms-conditions",
+  "supportUrl": "https://help.welldium.com/en/articles/15532569-support-contact",
+  "privacyPolicyUrl": "https://welldium.com/pages/privacy-policy",
+  "termsOfServiceUrl": "https://welldium.com/pages/practitioner-terms-conditions",
   "mcpServers": "./claude.mcp.json"
 }
